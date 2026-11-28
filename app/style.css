@@ -1,0 +1,294 @@
+/* DealHound — warm paper, ink text, sale-red accents. No external assets. */
+:root {
+  --paper: #faf5ec;
+  --card: #fffdf8;
+  --ink: #1d1a16;
+  --muted: #6b6259;
+  --line: #e6dccb;
+  --red: #c1272d;
+  --red-soft: #fbe9e7;
+  --green: #1e6b3a;
+  --green-soft: #e3f2e6;
+  --amber: #8a5a00;
+  --amber-soft: #fdf3d7;
+  --navy: #1f2a44;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(29, 26, 22, 0.10), 0 6px 18px rgba(29, 26, 22, 0.06);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
+a { color: var(--red); }
+
+/* Masthead */
+.masthead {
+  background: var(--navy);
+  color: #f5efe3;
+  padding: 34px 0 26px;
+  border-bottom: 5px solid var(--red);
+}
+.kicker {
+  margin: 0 0 6px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #f2c14e;
+}
+.masthead h1 {
+  margin: 0;
+  font-size: 52px; line-height: 1.02; letter-spacing: -0.01em;
+}
+.tagline { margin: 10px 0 0; font-size: 19px; font-style: italic; color: #e8e0cf; max-width: 640px; }
+.stats {
+  margin: 18px 0 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 15px;
+}
+.stats b { color: #f2c14e; }
+.stats span + span::before { content: '·'; margin: 0 10px; color: #8d97ad; }
+
+/* Controls */
+.controls {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin: -18px 0 0;
+  position: relative;
+  z-index: 2;
+}
+.search-box input {
+  width: 100%;
+  font: inherit;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  padding: 12px 14px;
+  border: 2px solid var(--navy);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+.search-box input:focus { outline: 3px solid #f2c14e; outline-offset: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13.5px; font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--navy); }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.selects { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+.selects label {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.selects select {
+  font: inherit; font-size: 14.5px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #fff; color: var(--ink);
+}
+
+.result-line {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px; color: var(--muted);
+  margin: 18px 2px 0;
+}
+.result-line b { color: var(--ink); }
+
+/* Deal grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 16px 14px;
+  display: flex; flex-direction: column;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+.card:hover { border-color: var(--navy); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.store {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+  border-radius: 6px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.signal {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 12px; font-weight: 800;
+  border-radius: 6px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.signal.new-low { background: var(--green-soft); color: var(--green); }
+.signal.strong { background: var(--red-soft); color: var(--red); }
+.signal.good { background: var(--amber-soft); color: var(--amber); }
+.signal.routine { background: #ece7dd; color: var(--muted); }
+.card h2 { font-size: 19px; line-height: 1.3; margin: 12px 0 4px; }
+.cat {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 12.5px; color: var(--muted);
+  margin: 0 0 10px;
+}
+.price-row { display: flex; align-items: baseline; gap: 10px; margin-top: auto; }
+.sale { font-size: 30px; font-weight: 700; color: var(--red); letter-spacing: -0.01em; }
+.was { font-size: 16px; color: var(--muted); text-decoration: line-through; }
+.pct {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px; font-weight: 800; color: #fff;
+  background: var(--red);
+  border-radius: 6px; padding: 3px 8px;
+  margin-left: auto;
+}
+.save-line {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13.5px; color: var(--green); font-weight: 700;
+  margin: 2px 0 0;
+}
+.why {
+  font-size: 14.5px; color: #3d3831;
+  margin: 10px 0 0;
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+}
+.also {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px; font-weight: 700; color: var(--navy);
+  background: #eef2f8;
+  border-radius: 8px;
+  padding: 7px 10px;
+  margin: 10px 0 0;
+}
+.meta {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 12px; color: var(--muted);
+  margin: 10px 0 0;
+}
+.card-cta {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px; font-weight: 800; color: var(--red);
+  margin: 12px 0 0;
+}
+.card-cta::after { content: ' →'; }
+
+.empty { font-size: 18px; color: var(--muted); text-align: center; padding: 40px 0; }
+
+/* Detail view */
+.detail {
+  background: var(--card);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  margin-top: 12px;
+}
+.detail .back {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px; font-weight: 700;
+  background: none; border: none; padding: 0; cursor: pointer; color: var(--navy);
+}
+.detail h2 { font-size: 28px; line-height: 1.25; margin: 12px 0 4px; }
+.detail .price-row { margin-top: 14px; }
+.detail .sale { font-size: 42px; }
+.detail .was { font-size: 20px; }
+.detail .verdict {
+  margin-top: 16px;
+  border-left: 4px solid var(--red);
+  background: var(--red-soft);
+  padding: 12px 14px;
+  border-radius: 0 10px 10px 0;
+}
+.detail .verdict h3 {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px; margin: 0 0 4px;
+}
+.detail .verdict p { margin: 0; font-size: 16px; }
+.detail .facts {
+  margin: 16px 0 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  display: grid; gap: 6px;
+}
+.detail .facts b { color: var(--ink); }
+.detail .buy {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px; font-weight: 800; color: #fff;
+  background: var(--red);
+  border-radius: 10px;
+  padding: 12px 20px;
+  text-decoration: none;
+}
+.detail .buy:hover { background: #a01e23; }
+
+/* How we checked */
+.how {
+  margin: 44px 0 10px;
+  border-top: 2px solid var(--navy);
+  padding-top: 18px;
+}
+.how h2 { font-size: 26px; margin: 0 0 10px; }
+.how h3 { font-size: 18px; margin: 20px 0 6px; }
+.how ol, .how ul { margin: 0; padding-left: 22px; }
+.how li { margin-bottom: 8px; }
+.sources { font-size: 15px; }
+.fine { font-size: 13.5px; color: var(--muted); }
+
+.foot {
+  border-top: 1px solid var(--line);
+  margin-top: 26px; padding-top: 14px; padding-bottom: 26px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px; color: var(--muted);
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  .masthead h1 { font-size: 40px; }
+  .tagline { font-size: 17px; }
+  .grid { grid-template-columns: 1fr; }
+  .sale { font-size: 27px; }
+  .detail h2 { font-size: 23px; }
+  .detail .sale { font-size: 34px; }
+  .stats span { display: block; }
+  .stats span + span::before { content: ''; margin: 0; }
+  /* One scrollable row of chips on a phone, so a deal is visible
+     in the first screen instead of the filters eating it. */
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+  .chip { flex: 0 0 auto; }
+  /* Long verdict badges wrap instead of running off the card. */
+  .card-top { flex-wrap: wrap; }
+  .signal { white-space: normal; }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound — Black Friday Deal Finder 2026</title>
+<meta name="description" content="43 Black Friday deals we checked ourselves on Nov 28, 2026 — real sale prices, usual prices, and an honest verdict on each one. Amazon, Best Buy and Walmart.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Black Friday &amp; Cyber Monday 2026 &middot; checked <span id="checked-date">Nov 28, 2026</span></p>
+    <h1>DealHound</h1>
+    <p class="tagline">The Black Friday deal finder that checks the price <em>before</em> it tells you it&rsquo;s a deal.</p>
+    <p class="stats" id="stats" aria-live="polite"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Find a deal">
+    <label class="search-box">
+      <span class="sr-only">Search deals</span>
+      <input id="q" type="search" placeholder="Search a product or store — try &ldquo;dyson&rdquo; or &ldquo;oled&rdquo;&hellip;" autocomplete="off">
+    </label>
+    <div class="chips" id="cat-chips" role="group" aria-label="Category"></div>
+    <div class="selects">
+      <label>Store
+        <select id="store">
+          <option value="">All stores</option>
+          <option>Amazon</option>
+          <option>Best Buy</option>
+          <option>Walmart</option>
+        </select>
+      </label>
+      <label>Discount
+        <select id="min-discount">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="discount">Biggest discount %</option>
+          <option value="savings">Biggest $ saved</option>
+          <option value="price-asc">Lowest price</option>
+          <option value="price-desc">Highest price</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <p class="result-line" id="result-line" aria-live="polite"></p>
+
+  <section id="detail" class="detail" hidden></section>
+  <section id="grid" class="grid" aria-label="Deals"></section>
+  <p id="empty" class="empty" hidden>No deals match that search. Try a different word, or clear the filters.</p>
+
+  <section class="how">
+    <h2>How we checked every deal</h2>
+    <ol>
+      <li><strong>We read the store page or a named deals source for each item</strong> — the sale price, the usual price, and the exact product link. Nothing on this page is a guess.</li>
+      <li><strong>We asked whether the cut is real.</strong> A list price nobody pays is not a saving. Where the typical price is lower than the list, we say so — see the Keurig K-Duo and the Shark AI Ultra.</li>
+      <li><strong>We compared the same product across stores</strong> where we could. Beats Studio Pro is $149 at Amazon and $99 at Walmart; the cheaper one wins the card.</li>
+      <li><strong>Prices change by the hour on Black Friday weekend.</strong> Every card shows when it was checked. Confirm the price at checkout before you pay.</li>
+    </ol>
+    <h3>Sources</h3>
+    <ul class="sources">
+      <li>Popular Science — Amazon Black Friday deals (updated Nov 24, 2026)</li>
+      <li>Inksight — Black Friday kitchen deals, checked Nov 26, 2026</li>
+      <li>TechRadar — Best Buy Black Friday sale roundup, Nov 2026</li>
+      <li>Walmart.com — read live from the store, Nov 28, 2026</li>
+      <li>Target prices noted from Target.com listings and Benzinga / USA Today roundups, Nov 27–28, 2026</li>
+    </ul>
+    <p class="fine">DealHound is an independent deal finder. Prices and stock were as shown by the sources above on the dates given and can change. Store links go straight to the product page. We earn nothing from the links on this page.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>DealHound &middot; 43 deals &middot; 3 stores &middot; All prices checked Nov 28, 2026 &middot; Black Friday Nov 27 &ndash; Cyber Monday Nov 30, 2026</p>
+</footer>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
